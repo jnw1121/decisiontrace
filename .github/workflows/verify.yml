@@ -1,0 +1,27 @@
+name: DecisionTrace offline checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exercise the real hook and run the offline suite
+        run: |
+          python3 -X utf8 demo.py
+          python3 -X utf8 verify_all.py
+      - name: Check the checked-out commit
+        shell: bash
+        run: |
+          report="$(python3 -X utf8 dt.py audit HEAD)"
+          printf '%s\n' "$report"
+          if [[ "$report" == *"LINK=missing"* ]]; then
+            echo "::warning::No Decision-Id on the checked-out commit"
+          else
+            python3 -X utf8 dt.py audit HEAD --strict
+          fi
