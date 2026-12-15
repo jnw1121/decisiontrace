@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.xlsx
+*.pdf
+*.zip
+.decisiontrace/records/*.lock
+.codex/
