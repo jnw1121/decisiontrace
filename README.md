@@ -7,8 +7,8 @@
 [Python 3.10 이상](https://www.python.org/downloads/)과 [Git 2.30 이상](https://git-scm.com/downloads)을 설치하고 새 터미널을 여세요. Windows는 Git for Windows의 기본 셸을 포함해 설치하세요. 오프라인 데모에는 pip 설치, 모델 계정, API 키가 필요 없습니다. macOS나 Linux에서 명령 이름이 `python3`이면 아래 `python`을 `python3`로 바꾸세요.
 
 ```sh
-git clone https://github.com/jnw1121/decisiontrace-codex.git
-cd decisiontrace-codex
+git clone https://github.com/jnw1121/decisiontrace.git
+cd decisiontrace
 python -X utf8 demo.py
 ```
 
